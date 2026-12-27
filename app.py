@@ -143,10 +143,10 @@ if st.button("Predict Risk"):
         ascending=False
     )
 
+   
     st.write("### 🧠 Why this prediction?")
 
     for _, row in shap_df.iterrows():
-
         feature = row["Feature"]
         impact = row["SHAP Value"]
 
@@ -158,18 +158,22 @@ if st.button("Predict Risk"):
             st.write(
                 f"🟢 **{feature}** — reduced predicted credit risk"
             )
-            top_factors = shap_df.head(5)
 
-factor_text = ""
+    # Get the top 5 important factors
+    top_factors = shap_df.head(5)
 
-for _, row in top_factors.iterrows():
-    factor_text += (
-        f"{row['Feature']}: "
-        f"{row['SHAP Value']:.4f}\n"
-    )
+    factor_text = ""
+
+    for _, row in top_factors.iterrows():
+        factor_text += (
+            f"{row['Feature']}: "
+            f"{row['SHAP Value']:.4f}\n"
+        )
+
+    # Generate AI explanation
     response = client.responses.create(
-    model="openai/gpt-oss-20b",
-    input=f"""
+        model="openai/gpt-oss-20b",
+        input=f"""
 You are a credit risk explanation assistant.
 
 Explain the machine-learning prediction below in simple,
@@ -194,8 +198,10 @@ Write:
 
 Keep the explanation under 150 words.
 """
-)
+    )
+
     ai_explanation = response.output_text
 
-st.write("### 🤖 AI Risk Assessment")
-st.write(ai_explanation)
+    st.write("### 🤖 AI Risk Assessment")
+    st.write(ai_explanation)
+
