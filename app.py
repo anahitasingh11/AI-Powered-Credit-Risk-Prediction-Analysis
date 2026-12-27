@@ -1,4 +1,15 @@
 import streamlit as st 
+import sys
+import sklearn
+import numpy
+import scipy
+import joblib
+
+st.write("Python:", sys.version)
+st.write("Scikit-learn:", sklearn.__version__)
+st.write("NumPy:", numpy.__version__)
+st.write("SciPy:", scipy.__version__)
+st.write("Joblib:", joblib.__version__)
 import pandas as pd 
 import joblib
 import os
