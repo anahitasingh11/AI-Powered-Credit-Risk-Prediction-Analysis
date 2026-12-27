@@ -33,7 +33,7 @@ housing_encoder = joblib.load(os.path.join(BASE_DIR, "Housing_encoder.pkl"))
 saving_encoder = joblib.load(os.path.join(BASE_DIR, "Saving accounts_encoder.pkl"))
 checking_encoder = joblib.load(os.path.join(BASE_DIR, "Checking account_encoder.pkl"))
 
-model = joblib. load("extra_trees_credit_model.pkl")
+
 encoders = {col: joblib. load (f"{col}_encoder.pkl") 
             for col in ["Sex", "Housing", "Saving accounts", "Checking account", "Purpose"]}
 
